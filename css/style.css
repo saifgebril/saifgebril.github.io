@@ -207,8 +207,8 @@ h3.card-top { font-size: 1.12rem; padding-block: .95rem; }
 .links { display: flex; gap: 1.1rem; font-weight: 600; }
 h4 { margin: .4rem 0 -.4rem; font-size: 1.05rem; font-weight: 650; }
 
-.trail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
-.trail li { position: relative; padding: 3.2rem 1.8rem 0 0; }
+.trail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+.trail li { position: relative; padding: 3.2rem 1.5rem 0 0; }
 .trail li::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; border-top: 3px solid var(--soft); }
 .trail li::after { content: ""; position: absolute; left: 0; top: 0; width: 31px; height: 31px; border-radius: 50%; background: var(--analysis); }
 .trail .now::after { background: var(--offense); } .trail .now::before { border-top-style: dashed; }
