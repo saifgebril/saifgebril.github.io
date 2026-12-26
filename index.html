@@ -24,10 +24,12 @@
 
 <header class="top">
   <nav aria-label="Main">
-    <a href="#work">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#background">Background</a>
-    <a href="#contact">Contact</a>
+    <a href="#about"><span aria-hidden="true">01</span>About</a>
+    <a href="#featured"><span aria-hidden="true">02</span>ARES</a>
+    <a href="#work"><span aria-hidden="true">03</span>Projects</a>
+    <a href="#skills"><span aria-hidden="true">04</span>Skills</a>
+    <a href="#path-so-far"><span aria-hidden="true">05</span>Path</a>
+    <a href="#contact"><span aria-hidden="true">06</span>Contact</a>
   </nav>
   <button type="button" id="theme" class="quiet" hidden>Dark</button>
 </header>
@@ -36,9 +38,9 @@
 <section class="hero" aria-labelledby="name">
   <div class="intro">
     <img class="face" src="img/saif.webp" width="280" height="280" alt="Saif Ossama Ibrahim">
-    <h1 id="name">Saif Ossama Ibrahim</h1>
+    <p class="badge"><a href="#contact">Open to penetration testing internships</a></p>
+    <h1 id="name">Hi, I’m Saif Ossama.</h1>
     <p class="lead">Cybersecurity student focused on penetration testing and red teaming. I build attacks end to end in isolated labs, measure the impact, then write up the fix.</p>
-    <p class="open">Open to penetration testing internships in Egypt. Graduating 2027.</p>
     <p class="actions">
       <a class="btn main" href="Saif-Ossama-CV.pdf">View CV</a>
       <a class="btn copy" href="mailto:saifgebril1111@gmail.com">Email me</a>
@@ -63,10 +65,32 @@
   </div>
 </section>
 
-<section id="work" aria-labelledby="work-h">
-  <h2 id="work-h">Projects</h2>
-  <p class="lead under">The first three replay evidence recorded during the project, with the source named under each one.</p>
+<section id="about" aria-labelledby="about-h">
+  <h2 id="about-h"><span aria-hidden="true">01</span>About me</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I’m a <strong>fourth-year cybersecurity student at AASTMT</strong> in Egypt, and my focus is <strong>penetration testing and red teaming</strong>. I learn best by building the whole thing myself, the target included.</p>
+      <p>That has taken me from <strong>Active Directory</strong> and <strong>industrial controllers</strong> to drones and smart contracts. The question stays the same: what does this system trust, and what happens when that trust is wrong?</p>
+      <p>Right now I co-lead <strong>ARES</strong>, a graduation project that catches attacks on a drone while it flies. I own the telemetry back end, the integration and the test bench.</p>
+      <p>Last summer I worked in the IT department of a microfinance company, where I saw Active Directory from the side that has to keep it running.</p>
+    </div>
+    <div class="facts">
+      <dl>
+        <div><dt>Location</dt><dd>Cairo, Egypt</dd></div>
+        <div><dt>Degree</dt><dd>B.Sc. Computer Science, Cybersecurity</dd></div>
+        <div><dt>Graduating</dt><dd>2027, GPA 3.5 / 4.0</dd></div>
+        <div><dt>Learning now</dt><dd>Web pentesting, HTB Academy</dd></div>
+        <div><dt>Languages</dt><dd>Arabic (native), English (fluent)</dd></div>
+        <div><dt>Status</dt><dd class="free">Available</dd></div>
+      </dl>
+      <p>Looking for</p>
+      <ul class="chips"><li>Penetration testing internship</li><li>Junior penetration tester</li></ul>
+    </div>
+  </div>
+</section>
 
+<section id="featured" aria-labelledby="featured-h">
+  <h2 id="featured-h"><span aria-hidden="true">02</span>Graduation project</h2>
   <article class="scene" data-kind="analysis" id="s-ares">
     <div class="stage">
       <svg viewBox="0 0 760 400" id="sky" role="img" aria-label="Recorded drone flight. The reported GPS position jumps north, and four seconds later the autopilot estimate follows it."></svg>
@@ -81,7 +105,7 @@
       <p class="source">Recorded in the ArduPilot simulator, 16 December 2026. Played in real time.</p>
     </div>
     <div class="about">
-      <p class="meta">Graduation project. Co-lead, team of 6.</p>
+      <p class="meta">Co-lead, team of 6. In progress.</p>
       <h3><a href="#ares">ARES, UAV Defense Platform</a></h3>
       <p>A drone believes its GPS. In this test the autopilot accepted a false position after four seconds. ARES had already raised a critical alarm and named the waypoint at risk.</p>
       <p class="fact"><strong>3.5 s</strong> of warning before the autopilot was fooled</p>
@@ -91,6 +115,11 @@
       <p class="links"><a href="#ares">Read the case study</a></p>
     </div>
   </article>
+</section>
+
+<section id="work" aria-labelledby="work-h">
+  <h2 id="work-h"><span aria-hidden="true">03</span>Projects</h2>
+  <p class="lead under">The first two replay evidence recorded during the project, with the source named under each one.</p>
 
   <article class="scene flip" data-kind="offense" id="s-ad">
     <div class="stage">
@@ -219,7 +248,7 @@
 </section>
 
 <section id="skills" aria-labelledby="skills-h">
-  <h2 id="skills-h">Skills</h2>
+  <h2 id="skills-h"><span aria-hidden="true">04</span>Skills</h2>
   <div class="cards three">
     <article class="card" data-kind="offense">
       <h3 class="card-top">Active Directory and network</h3>
@@ -254,18 +283,18 @@
   </div>
 </section>
 
-<section id="background" aria-labelledby="bg-h">
-  <h2 id="bg-h">Background</h2>
+<section id="path-so-far" aria-labelledby="bg-h">
+  <h2 id="bg-h"><span aria-hidden="true">05</span>Path</h2>
   <ol class="trail">
     <li><p class="meta">July to August 2026</p><h3>IT Intern, Ashal Microfinance</h3><p>Active Directory, Microsoft 365 and Intune in a live company. Mapped the loan workflow and presented a FinTech comparison to the IT department.</p></li>
     <li><p class="meta">Since October 2026</p><h3>Co-leading ARES</h3><p>Graduation project with a team of six. I own the telemetry back end, the integration and the test bench.</p></li>
     <li class="now"><p class="meta">Now</p><h3>Web penetration testing</h3><p>Working through the HTB Academy web path with Burp Suite, to add web to the network and Active Directory work.</p></li>
-    <li class="ahead"><p class="meta">2027</p><h3>B.Sc. Computer Science, Cybersecurity</h3><p>Graduating from AASTMT. GPA 3.5 / 4.0. Arabic (native), English (fluent).</p></li>
+    <li class="ahead"><p class="meta">2027</p><h3>B.Sc. Computer Science, Cybersecurity</h3><p>Graduating from AASTMT, then a first full-time role in penetration testing.</p></li>
   </ol>
 </section>
 
 <section id="contact" aria-labelledby="contact-h">
-  <h2 id="contact-h">Contact</h2>
+  <h2 id="contact-h"><span aria-hidden="true">06</span>Contact</h2>
   <p class="lead under">Open to penetration testing internships in Egypt. Email is the fastest way to reach me.</p>
   <p><a class="mail" href="mailto:saifgebril1111@gmail.com">saifgebril1111@gmail.com</a></p>
   <p class="actions"><a class="btn main" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=saifgebril1111@gmail.com" target="_blank" rel="noopener">Write in Gmail</a><button type="button" class="btn copy">Copy address</button><a class="btn" href="Saif-Ossama-CV.pdf">View CV</a><a class="btn" href="https://github.com/saifgebril">GitHub</a><a class="btn" href="https://www.linkedin.com/in/saif-ossama-558186304/">LinkedIn</a></p>

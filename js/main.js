@@ -272,6 +272,18 @@ describe(PROJECTS[0]);
 narrow.addEventListener('change', () => { setHomes(); settle(); });
 syncPanel();
 
+/* ---------- menu: mark the section on screen ---------- */
+const stops = [...document.querySelectorAll('.top nav a')].map((a) => ({ a, target: document.querySelector(a.hash) }));
+function markStop() {
+  const line = innerHeight * 0.4;
+  const passed = stops.filter((s) => s.target.getBoundingClientRect().top <= line);
+  let current = passed.sort((x, y) => y.target.getBoundingClientRect().top - x.target.getBoundingClientRect().top)[0];
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) current = stops[stops.length - 1];
+  stops.forEach((s) => (s === current ? s.a.setAttribute('aria-current', 'true') : s.a.removeAttribute('aria-current')));
+}
+addEventListener('scroll', markStop, { passive: true });
+markStop();
+
 /* ---------- email: copy the address too, because mailto does nothing without a mail app ---------- */
 document.querySelectorAll('.copy').forEach((node) => {
   const text = node.textContent;
