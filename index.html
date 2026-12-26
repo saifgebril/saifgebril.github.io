@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Saif Ossama Ibrahim | Penetration testing student</title>
+<meta name="description" content="Cybersecurity student at AASTMT, Egypt, focused on penetration testing and red teaming. Projects in Active Directory, network and ICS attacks, applied cryptography and Web3.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Saif Ossama Ibrahim | Penetration testing student">
+<meta property="og:description" content="Projects in Active Directory, network and ICS attacks, applied cryptography and Web3.">
+<meta property="og:url" content="https://saifgebril.github.io/">
+<meta property="og:image" content="https://saifgebril.github.io/img/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..750&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="top">
+  <nav aria-label="Main">
+    <a href="#work">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#background">Background</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button type="button" id="theme" class="quiet" hidden>Dark</button>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="name">
+  <div class="intro">
+    <img class="face" src="img/saif.webp" width="280" height="280" alt="Saif Ossama Ibrahim">
+    <h1 id="name">Saif Ossama Ibrahim</h1>
+    <p class="lead">Cybersecurity student focused on penetration testing and red teaming. I build attacks end to end in isolated labs, measure the impact, then write up the fix.</p>
+    <p class="open">Open to penetration testing internships in Egypt. Graduating 2027.</p>
+    <p class="actions">
+      <a class="btn main" href="Saif-Ossama-CV.pdf">View CV</a>
+      <a class="btn copy" href="mailto:saifgebril1111@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/saifgebril">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/saif-ossama-558186304/">LinkedIn</a>
+    </p>
+  </div>
+
+  <div class="map" id="map" hidden>
+    <div class="filters" role="group" aria-label="Highlight projects by area">
+      <button type="button" data-kind="offense" aria-pressed="false">Offensive</button>
+      <button type="button" data-kind="analysis" aria-pressed="false">Defence and analysis</button>
+      <button type="button" data-kind="crypto" aria-pressed="false">Crypto and Web3</button>
+      <button type="button" data-kind="build" aria-pressed="false">Software</button>
+      <button type="button" id="byrole" aria-pressed="false">Sort by role</button>
+    </div>
+    <svg id="graph" role="group" aria-label="Map of projects. Each line names my role in the project."></svg>
+    <a class="caption" id="caption" href="#ares">
+      <strong></strong> <span class="role"></span>
+      <span class="result"></span>
+    </a>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="work-h">
+  <h2 id="work-h">Projects</h2>
+  <p class="lead under">The first three replay evidence recorded during the project, with the source named under each one.</p>
+
+  <article class="scene" data-kind="analysis" id="s-ares">
+    <div class="stage">
+      <svg viewBox="0 0 760 400" id="sky" role="img" aria-label="Recorded drone flight. The reported GPS position jumps north, and four seconds later the autopilot estimate follows it."></svg>
+      <p class="readout" id="sky-read" aria-hidden="true"><span></span><span></span><span></span></p>
+      <div class="controls"><button type="button" id="sky-play">Play</button><input type="range" id="sky-range" step="0.05" aria-label="Seconds from the start of the attack"></div>
+      <ol class="log" id="sky-log">
+        <li><button type="button" data-t="0.24"><time>0.0 s</time><span><b>Attack</b> The simulated GPS is shifted 111 m north.</span></button></li>
+        <li><button type="button" data-t="0.5"><time>+0.5 s</time><span><b class="bad">ARES, critical</b> Implied GPS velocity 446.7 m/s exceeds threshold.</span></button></li>
+        <li><button type="button" data-t="1"><time>+1.0 s</time><span><b class="bad">ARES, critical</b> Raw GPS and the autopilot disagree by 108.7 m. The learned model agrees.</span></button></li>
+        <li><button type="button" data-t="4"><time>+4.0 s</time><span><b>Autopilot</b> Its own position estimate jumps 116 m onto the false track.</span></button></li>
+      </ol>
+      <p class="source">Recorded in the ArduPilot simulator, 16 December 2026. Played in real time.</p>
+    </div>
+    <div class="about">
+      <p class="meta">Graduation project. Co-lead, team of 6.</p>
+      <h3><a href="#ares">ARES, UAV Defense Platform</a></h3>
+      <p>A drone believes its GPS. In this test the autopilot accepted a false position after four seconds. ARES had already raised a critical alarm and named the waypoint at risk.</p>
+      <p class="fact"><strong>3.5 s</strong> of warning before the autopilot was fooled</p>
+      <h4>My part</h4>
+      <ul class="points"><li>Built the two-machine simulator test bench</li><li>Integrated monitor, detector, machine learning and dashboard into one back end</li><li>Fixed around 30 bugs, each with a regression test</li></ul>
+      <ul class="chips"><li>Python</li><li>MAVLink</li><li>ArduPilot SITL</li><li>FastAPI</li></ul>
+      <p class="links"><a href="#ares">Read the case study</a></p>
+    </div>
+  </article>
+
+  <article class="scene flip" data-kind="offense" id="s-ad">
+    <div class="stage">
+      <svg viewBox="0 0 760 370" id="path" role="img" aria-label="Attack path from hruser to the SQLSvc service account, then to SQL01 and to a managed service account accepted by DC01"></svg>
+      <ol class="log" id="path-log">
+        <li><button type="button"><time>18:44</time><span><code>bloodhound-ce-python -u hruser -d lab.local -c All</code> 61 objects mapped. Path to SQL01: not found.</span></button></li>
+        <li><button type="button"><time>22:18</time><span><code>impacket-GetUserSPNs 'lab.local/hruser:***' -request</code> RC4 ticket for SQLSvc captured.</span></button></li>
+        <li><button type="button"><time>22:23</time><span><code>hashcat -m 13100 sqlsvc.kerberoast</code> Password recovered offline with a targeted wordlist.</span></button></li>
+        <li><button type="button"><time>22:27</time><span><code>nxc winrm 10.10.60.30 -u SQLSvc -p *** -d lab.local</code> Local administrator on SQL01.</span></button></li>
+        <li><button type="button"><time>Later</time><span><code>nxc ldap 10.10.60.10 -u SQLSvc -p *** --gmsa</code> Managed account hash read, then accepted by DC01.</span></button></li>
+      </ol>
+      <div class="controls" id="fixes" role="group" aria-label="Apply a fix">
+        <span class="hint">Apply a fix</span>
+        <button type="button" aria-pressed="false">Long random password</button>
+        <button type="button" aria-pressed="false">Remove local admin</button>
+        <button type="button" aria-pressed="false">Restrict gMSA readers</button>
+      </div>
+      <p class="status" id="path-status" role="status"></p>
+      <p class="source">Times and commands from <a href="https://github.com/saifgebril/ad-kerberoasting-pentest/blob/main/report/Project6_Engagement_Report.pdf">our report</a>, shortened, with credentials removed.</p>
+    </div>
+    <div class="about">
+      <p class="meta">Team lead, team of 4.</p>
+      <h3><a href="#ad-pentest">Active Directory Pentest</a></h3>
+      <p>BloodHound found no path from our starting user to the server. One weak service account password gave us local administrator there, plus a managed account the domain controller accepted. No CVE was exploited.</p>
+      <p class="fact"><strong>8 findings</strong> scored with CVSS v3.1: 4 high, 4 medium</p>
+      <h4>My part</h4>
+      <ul class="points"><li>Led the team and owned the 25-page report</li><li>Mapped the domain with BloodHound, Nmap and enum4linux-ng</li><li>Ran the vulnerability scans</li></ul>
+      <ul class="chips"><li>BloodHound</li><li>Nmap</li><li>Impacket</li><li>hashcat</li><li>CVSS</li></ul>
+      <p class="links"><a href="#ad-pentest">Read the case study</a><a href="https://github.com/saifgebril/ad-kerberoasting-pentest">GitHub</a></p>
+    </div>
+  </article>
+
+  <article class="scene" data-kind="offense" id="s-modbus">
+    <div class="stage">
+      <svg viewBox="0 0 760 415" id="plant" role="img" aria-label="Operator, attacker and controller, with the tank level charted for the plain Modbus and mutual TLS runs"></svg>
+      <div class="controls"><button type="button" id="plain" aria-pressed="true">Plain Modbus</button><button type="button" id="tls" aria-pressed="false">Mutual TLS</button></div>
+      <div class="controls"><button type="button" id="plant-play">Play</button><input type="range" id="plant-range" step="1" aria-label="Seconds into the run"></div>
+      <p class="status" id="plant-status" role="status"></p>
+      <p class="source">Two logged lab runs, 2 December 2026, played at 7 times speed. <a href="https://github.com/saifgebril/modbus-mitm-lab/blob/main/experiments/tls_eval/RESULTS.md">Read the results</a></p>
+    </div>
+    <div class="about">
+      <p class="meta">Team lead, team of 3.</p>
+      <h3><a href="#modbus">Modbus Man&#8209;in&#8209;the&#8209;Middle Lab</a></h3>
+      <p>We sat between an operator and an industrial controller and turned every &ldquo;close valve&rdquo; into &ldquo;open&rdquo;. Then we ran the same attack again with mutual TLS.</p>
+      <p class="fact"><strong>11 to 0</strong> commands rewritten once mutual TLS was on</p>
+      <h4>My part</h4>
+      <ul class="points"><li>Led the team and built the Docker lab</li><li>Integrated the attack, the simulation and the detector</li><li>Tested and evaluated the mutual TLS defence</li></ul>
+      <ul class="chips"><li>Docker</li><li>Scapy</li><li>Modbus/TCP</li><li>Mutual TLS</li></ul>
+      <p class="links"><a href="#modbus">Read the case study</a><a href="https://github.com/saifgebril/modbus-mitm-lab">GitHub</a></p>
+    </div>
+  </article>
+
+  <h2 class="second">More projects</h2>
+  <div class="cards">
+    <article class="card" data-kind="crypto">
+      <p class="card-top"><span class="area">Crypto and Web3</span><span>Built solo</span></p>
+      <div class="card-body">
+        <h3><a href="#zk-delivery">ZK Delivery Tracking</a></h3>
+        <p>A smart contract where only the buyer can confirm a delivery, by proving they know a secret code without revealing it.</p>
+        <ul class="points"><li>A copied proof fails, because it is bound to the buyer&rsquo;s wallet</li><li>A proof for one product is worthless on another</li><li>A dishonest seller cannot confirm their own delivery</li></ul>
+        <p class="result">13 tests plus a fuzz test. Live on Sepolia.</p>
+      </div>
+      <div class="card-foot"><ul class="chips"><li>Solidity</li><li>Circom</li><li>Groth16</li><li>Hardhat</li><li>React</li></ul><p class="links"><a href="#zk-delivery">Case study</a><a href="https://github.com/saifgebril/zk-delivery-tracking">GitHub</a></p></div>
+    </article>
+    <article class="card" data-kind="crypto">
+      <p class="card-top"><span class="area">Crypto and Web3</span><span>Built solo</span></p>
+      <div class="card-body">
+        <h3><a href="#pari">PARI/GP Crypto Suite</a></h3>
+        <p>Public-key cryptography built from the maths up, including a flaw I found in the scheme we were assigned.</p>
+        <ul class="points"><li>Diffie-Hellman, ElGamal and ECDSA on secp256k1</li><li>A 2-of-3 threshold signature with share verification</li><li>Proof that the assigned signature leaks the group&rsquo;s secret key</li></ul>
+        <p class="result">Full key recovery from a single signature.</p>
+      </div>
+      <div class="card-foot"><ul class="chips"><li>PARI/GP</li><li>Python</li><li>secp256k1</li></ul><p class="links"><a href="#pari">Case study</a><a href="https://github.com/saifgebril/pari-crypto-suite">GitHub</a></p></div>
+    </article>
+    <article class="card" data-kind="offense">
+      <p class="card-top"><span class="area">Offensive</span><span>Built solo</span></p>
+      <div class="card-body">
+        <h3><a href="#http-lab">HTTP Credential Exposure Lab</a></h3>
+        <p>An attack tool and a detector watching the same plaintext traffic. Encoding a password hides it from neither.</p>
+        <ul class="points"><li>Reads form, JSON, Base64, header and Basic credentials</li><li>Raises brute-force alerts</li><li>Masks passwords, so the detector never becomes a second leak</li></ul>
+        <p class="result">6 of 6 hiding techniques recovered and detected.</p>
+      </div>
+      <div class="card-foot"><ul class="chips"><li>Python</li><li>Scapy</li><li>Docker</li><li>Flask</li></ul><p class="links"><a href="#http-lab">Case study</a><a href="https://github.com/saifgebril/http-credential-exposure-lab">GitHub</a></p></div>
+    </article>
+    <article class="card" data-kind="analysis">
+      <p class="card-top"><span class="area">Defence and analysis</span><span>Team of 4</span></p>
+      <div class="card-body">
+        <h3><a href="#exploit-kit">Exploit Kit Static Analyzer</a></h3>
+        <p>Unpacks obfuscated JavaScript without running the full sample, then explains what it was built to do.</p>
+        <ul class="points"><li>My part: de-obfuscation, shellcode extraction, threat mapping</li><li>Works through the syntax tree, emulating only the decoders</li><li>Shellcode analysed in Ghidra and IDA Pro</li></ul>
+        <p class="result">Generates YARA rules and a MITRE ATT&amp;CK mapping.</p>
+      </div>
+      <div class="card-foot"><ul class="chips"><li>Python</li><li>Ghidra</li><li>IDA Pro</li><li>YARA</li></ul><p class="links"><a href="#exploit-kit">Case study</a></p></div>
+    </article>
+    <article class="card" data-kind="analysis">
+      <p class="card-top"><span class="area">Defence and analysis</span><span>Done solo</span></p>
+      <div class="card-body">
+        <h3><a href="#forensics">Disk Forensics, SCHARDT case</a></h3>
+        <p>A full investigation of the NIST &ldquo;Mr. Evil&rdquo; disk image, a public training case.</p>
+        <ul class="points"><li>Image verified with MD5 and SHA-256 under chain of custody</li><li>Deleted files recovered and slack space examined</li><li>Registry artifacts extracted</li></ul>
+        <p class="result">Activity timeline rebuilt from the raw image.</p>
+      </div>
+      <div class="card-foot"><ul class="chips"><li>The Sleuth Kit</li><li>Registry analysis</li></ul><p class="links"><a href="#forensics">Case study</a></p></div>
+    </article>
+    <article class="card" data-kind="build">
+      <p class="card-top"><span class="area">Software</span><span>Team lead</span></p>
+      <div class="card-body">
+        <h3><a href="#escape-room">Cyber Escape Room</a></h3>
+        <p>A browser game that teaches security basics, from classic ciphers to spotting hidden messages.</p>
+        <ul class="points"><li>Firewall levels with ordered, first-match rules</li><li>Messages hidden in text, punctuation and image pixels</li><li>Scoring, hints and time bonuses</li></ul>
+        <p class="result">13 puzzles across three modes.</p>
+      </div>
+      <div class="card-foot"><ul class="chips"><li>Python</li><li>Flask</li></ul><p class="links"><a href="#escape-room">Case study</a><a href="https://github.com/saifgebril/cyber-escape-room">GitHub</a></p></div>
+    </article>
+    <article class="card" data-kind="build">
+      <p class="card-top"><span class="area">Software</span><span>Team of 5</span></p>
+      <div class="card-body">
+        <h3><a href="#grades">Student Grade Predictor</a></h3>
+        <p>Predicts a student&rsquo;s exact final letter grade from marks, attendance and course difficulty.</p>
+        <ul class="points"><li>323 survey records we collected ourselves</li><li>Four models compared</li></ul>
+        <p class="result">40.6% across 13 grades, against a 14.1% baseline.</p>
+      </div>
+      <div class="card-foot"><ul class="chips"><li>Python</li><li>scikit-learn</li></ul><p class="links"><a href="#grades">Case study</a><a href="https://github.com/saifgebril/student-grade-predictor">GitHub</a></p></div>
+    </article>
+  </div>
+</section>
+
+<section id="skills" aria-labelledby="skills-h">
+  <h2 id="skills-h">Skills</h2>
+  <div class="cards three">
+    <article class="card" data-kind="offense">
+      <h3 class="card-top">Active Directory and network</h3>
+      <div class="card-body"><ul class="chips"><li>BloodHound</li><li>Nmap</li><li>enum4linux-ng</li><li>Impacket</li><li>hashcat</li><li>CVSS v3.1</li></ul></div>
+      <p class="card-foot used"><span>Used in</span> <a href="#ad-pentest">AD Pentest</a></p>
+    </article>
+    <article class="card" data-kind="offense">
+      <h3 class="card-top">Traffic and protocol attacks</h3>
+      <div class="card-body"><ul class="chips"><li>Scapy</li><li>ARP spoofing</li><li>Modbus/TCP</li><li>Mutual TLS</li></ul></div>
+      <p class="card-foot used"><span>Used in</span> <a href="#modbus">Modbus Lab</a> <a href="#http-lab">HTTP Lab</a></p>
+    </article>
+    <article class="card" data-kind="analysis">
+      <h3 class="card-top">Malware analysis and forensics</h3>
+      <div class="card-body"><ul class="chips"><li>Ghidra</li><li>IDA Pro</li><li>YARA</li><li>MITRE ATT&amp;CK</li><li>The Sleuth Kit</li></ul></div>
+      <p class="card-foot used"><span>Used in</span> <a href="#exploit-kit">Exploit Kit</a> <a href="#forensics">Forensics</a></p>
+    </article>
+    <article class="card" data-kind="analysis">
+      <h3 class="card-top">UAV telemetry and detection</h3>
+      <div class="card-body"><ul class="chips"><li>MAVLink</li><li>ArduPilot SITL</li><li>FastAPI</li></ul></div>
+      <p class="card-foot used"><span>Used in</span> <a href="#ares">ARES</a></p>
+    </article>
+    <article class="card" data-kind="crypto">
+      <h3 class="card-top">Cryptography and Web3</h3>
+      <div class="card-body"><ul class="chips"><li>Solidity</li><li>Circom</li><li>Hardhat</li><li>PARI/GP</li></ul></div>
+      <p class="card-foot used"><span>Used in</span> <a href="#zk-delivery">ZK Delivery</a> <a href="#pari">Crypto Suite</a></p>
+    </article>
+    <article class="card" data-kind="build">
+      <h3 class="card-top">Languages, systems and tools</h3>
+      <div class="card-body"><ul class="chips"><li>Python</li><li>Bash</li><li>Java</li><li>C</li><li>SQL</li><li>Linux</li><li>Docker</li><li>Git</li><li>Wireshark</li><li>Metasploit</li><li>Microsoft 365</li><li>Intune</li></ul></div>
+      <p class="card-foot used"><span>Used across coursework, projects and my internship</span></p>
+    </article>
+  </div>
+</section>
+
+<section id="background" aria-labelledby="bg-h">
+  <h2 id="bg-h">Background</h2>
+  <ol class="trail">
+    <li><p class="meta">July to August 2026</p><h3>IT Intern, Ashal Microfinance</h3><p>Active Directory, Microsoft 365 and Intune in a live company. Mapped the loan workflow and presented a FinTech comparison to the IT department.</p></li>
+    <li><p class="meta">Since October 2026</p><h3>Co-leading ARES</h3><p>Graduation project with a team of six. I own the telemetry back end, the integration and the test bench.</p></li>
+    <li class="now"><p class="meta">Now</p><h3>Web penetration testing</h3><p>Working through the HTB Academy web path with Burp Suite, to add web to the network and Active Directory work.</p></li>
+    <li class="ahead"><p class="meta">2027</p><h3>B.Sc. Computer Science, Cybersecurity</h3><p>Graduating from AASTMT. GPA 3.5 / 4.0. Arabic (native), English (fluent).</p></li>
+  </ol>
+</section>
+
+<section id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h">Contact</h2>
+  <p class="lead under">Open to penetration testing internships in Egypt. Email is the fastest way to reach me.</p>
+  <p><a class="mail" href="mailto:saifgebril1111@gmail.com">saifgebril1111@gmail.com</a></p>
+  <p class="actions"><a class="btn main" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=saifgebril1111@gmail.com" target="_blank" rel="noopener">Write in Gmail</a><button type="button" class="btn copy">Copy address</button><a class="btn" href="Saif-Ossama-CV.pdf">View CV</a><a class="btn" href="https://github.com/saifgebril">GitHub</a><a class="btn" href="https://www.linkedin.com/in/saif-ossama-558186304/">LinkedIn</a></p>
+</section>
+</main>
+
+<footer><p>All attacks shown here ran in isolated labs I was authorised to test.</p></footer>
+
+<dialog id="ares" aria-labelledby="ar-t">
+  <h2 id="ar-t">ARES, UAV Defense Platform</h2>
+  <p class="meta">Graduation project, team of 6, in progress. My role: co-lead, telemetry back end, integration, test bench.</p>
+  <p>A ground-side monitor that reads a simulated drone&rsquo;s MAVLink telemetry, detects GPS spoofing and link attacks, and shows the operator what they mean for the mission.</p>
+  <h3>What I did</h3>
+  <ul>
+    <li>Built the test bench: two virtual machines running the ArduPilot simulator.</li>
+    <li>Integrated the team&rsquo;s monitor, detector, machine learning and dashboard into one back end.</li>
+    <li>Reviewed and hardened the code, fixing around 30 bugs, each with a regression test.</li>
+  </ul>
+  <h3>Measured in simulation</h3>
+  <p>In the recorded test above, the first critical alarm came 0.5 s after a GPS spoof, and three checks agreed within 1.0 s. The autopilot accepted the false position at 4.0 s. In a separate test, after a real ground-link cut, the platform&rsquo;s safe-mode command was confirmed in 0.02 s.</p>
+  <p class="note">The machine learning model and onboard agent were written by teammates.</p>
+</dialog>
+
+<dialog id="ad-pentest" aria-labelledby="ad-t">
+  <h2 id="ad-t">Active Directory Pentest</h2>
+  <p class="meta">Team of 4, November to December 2026. My role: team lead.</p>
+  <p>An internal penetration test of a lab Windows domain, for the Ethical Hacking course. The instructor planted common misconfigurations, and our job was to find them, chain them and explain how to fix them.</p>
+  <h3>The path</h3>
+  <ol>
+    <li>Start as <code>hruser</code>, a standard domain user.</li>
+    <li>Request a Kerberos ticket for the <code>SQLSvc</code> service account and crack its weak password offline.</li>
+    <li>Use that account&rsquo;s local administrator rights on the server <code>SQL01</code>.</li>
+    <li>Use the same account to read a managed service account&rsquo;s password hash, which the domain controller then accepted.</li>
+  </ol>
+  <h3>What I did</h3>
+  <p>I led the team, with my hands-on work mainly in reconnaissance and vulnerability scanning. I mapped the domain with BloodHound, Nmap and enum4linux-ng, enumerated valid usernames through Kerberos, and ran the vulnerability scans. I also owned the 25&#8209;page report.</p>
+  <h3>Findings</h3>
+  <table>
+    <thead><tr><th>Finding</th><th>CVSS v3.1</th></tr></thead>
+    <tbody>
+      <tr><td>Kerberoastable service account, weak password</td><td class="high">8.8 High</td></tr>
+      <tr><td>Credential memory unprotected on SQL01</td><td class="high">7.8 High</td></tr>
+      <tr><td>gMSA password readable without need</td><td class="high">7.5 High</td></tr>
+      <tr><td>Service account is local admin on a server</td><td class="high">7.2 High</td></tr>
+      <tr><td>RC4 service tickets issued</td><td>6.5 Medium</td></tr>
+      <tr><td>SMB signing not required on SQL01</td><td>5.9 Medium</td></tr>
+      <tr><td>Username enumeration through Kerberos</td><td>5.3 Medium</td></tr>
+      <tr><td>Weak password policy, no lockout</td><td>5.3 Medium</td></tr>
+    </tbody>
+  </table>
+  <h3>What a defender would see</h3>
+  <p>Each finding in the report names its detection point. For the Kerberoast, that is event 4769 with RC4 ticket encryption.</p>
+  <h3>Team</h3>
+  <p>Yassin Waled (exploitation), Abdrhman Tamer (post-exploitation), Mohamed Ayman (vulnerability assessment and gMSA).</p>
+  <p class="actions"><a class="btn main" href="https://github.com/saifgebril/ad-kerberoasting-pentest/blob/main/report/Project6_Engagement_Report.pdf">Read the report</a><a class="btn" href="https://github.com/saifgebril/ad-kerberoasting-pentest">Repository</a></p>
+</dialog>
+
+<dialog id="modbus" aria-labelledby="mb-t">
+  <h2 id="mb-t">Modbus Man&#8209;in&#8209;the&#8209;Middle Lab</h2>
+  <p class="meta">Team of 3, December 2026. My role: team lead. I built the lab, integrated the parts, ran the tests and evaluated the mitigation.</p>
+  <img src="img/modbus.webp" width="1180" height="740" loading="lazy" alt="Lab dashboard during the attack: the operator sent close, the controller holds open">
+  <p>Modbus/TCP has no authentication, so a controller trusts whoever is talking. This Docker lab shows what that costs on a simulated water tank.</p>
+  <h3>The attack</h3>
+  <p>ARP poisoning puts the attacker between the operator screen and the controller. Every &ldquo;close valve&rdquo; command is rewritten to &ldquo;open&rdquo; in flight.</p>
+  <h3>Measured results</h3>
+  <table>
+    <thead><tr><th></th><th>Plain Modbus</th><th>Mutual TLS</th></tr></thead>
+    <tbody>
+      <tr><td>Commands rewritten</td><td class="high">11</td><td>0</td></tr>
+      <tr><td>Tank level (top is 100)</td><td class="high">50 to 234</td><td>50 to 58</td></tr>
+      <tr><td>ARP poisoning succeeds</td><td>Yes</td><td>Yes</td></tr>
+    </tbody>
+  </table>
+  <p>The last row is the lesson. TLS protected the commands, but the network layer underneath was still poisoned, so you need both defences.</p>
+  <h3>Team</h3>
+  <p>Yassin wrote the ARP attack. Ali wrote the command rewriting, the tank simulation and the detector.</p>
+  <p class="actions"><a class="btn main" href="https://github.com/saifgebril/modbus-mitm-lab">Repository</a></p>
+</dialog>
+
+<dialog id="zk-delivery" aria-labelledby="zk-t">
+  <h2 id="zk-t">ZK Delivery Tracking</h2>
+  <p class="meta">Solo, December 2026. Solidity, Circom, Groth16, Hardhat, React.</p>
+  <img src="img/zk.webp" width="1018" height="646" loading="lazy" alt="Delivery app rejecting a wrong code">
+  <p>The seller puts a secret code inside the package. The buyer proves they know it with a zero-knowledge proof, and the contract marks the product as delivered. The code itself never touches the blockchain.</p>
+  <h3>Attacks it stops</h3>
+  <ul>
+    <li><strong>Front-running and replay:</strong> each proof is bound to the buyer&rsquo;s address, so a copied proof fails.</li>
+    <li><strong>Reuse on another product:</strong> each proof is bound to one product ID.</li>
+    <li><strong>A dishonest seller:</strong> knowing the code is not enough, because only the buyer&rsquo;s wallet can confirm.</li>
+  </ul>
+  <h3>Result</h3>
+  <p>13 tests plus a fuzz test cover these cases and run on every push. The contract is deployed on the Sepolia test network.</p>
+  <p class="actions"><a class="btn main" href="https://github.com/saifgebril/zk-delivery-tracking">Repository</a><a class="btn" href="https://sepolia.etherscan.io/address/0xca8500286674f6130c32A5CaA047b5730a1BB99e">View the contract</a></p>
+</dialog>
+
+<dialog id="exploit-kit" aria-labelledby="ek-t">
+  <h2 id="ek-t">Exploit Kit Static Analyzer</h2>
+  <p class="meta">Team of 4, 2026. My role: JavaScript de-obfuscation, shellcode extraction, threat mapping.</p>
+  <p>Exploit kits hide their code behind layers of JavaScript. This pipeline peels those layers without running the full sample.</p>
+  <h3>How it works</h3>
+  <ol>
+    <li>Fetch a page and extract its JavaScript.</li>
+    <li>De-obfuscate it through its syntax tree, emulating only the decoder snippets.</li>
+    <li>Decode the Base64 and hex shellcode for analysis in Ghidra and IDA Pro.</li>
+    <li>Score the risk, generate YARA rules and map the behaviour to CVEs and MITRE ATT&amp;CK.</li>
+  </ol>
+  <p class="note">The repository is private.</p>
+</dialog>
+
+<dialog id="http-lab" aria-labelledby="ht-t">
+  <h2 id="ht-t">HTTP Credential Exposure Lab</h2>
+  <p class="meta">Solo, 2026. Python, Scapy, Docker.</p>
+  <p>Encoding is not encryption. This lab proves it with two tools that watch the same plaintext HTTP traffic, one as the attacker and one as the defender.</p>
+  <h3>Result</h3>
+  <ul>
+    <li>The attack tool recovered credentials from all 6 hiding techniques, including Base64 bodies, custom headers and HTTP Basic authentication.</li>
+    <li>The detector flagged every request exactly once and raises brute-force alerts.</li>
+    <li>Alerts mask the password, so the detector never becomes a second leak.</li>
+  </ul>
+  <p class="actions"><a class="btn main" href="https://github.com/saifgebril/http-credential-exposure-lab">Repository</a></p>
+</dialog>
+
+<dialog id="pari" aria-labelledby="pa-t">
+  <h2 id="pa-t">PARI/GP Crypto Suite</h2>
+  <p class="meta">Solo. PARI/GP, Python.</p>
+  <p>Public-key cryptography built from the maths up: Diffie-Hellman, ElGamal, ECDSA on secp256k1, and a 2-of-3 threshold signature.</p>
+  <h3>The interesting part</h3>
+  <p>The course brief supplied a simplified threshold signature. While implementing it, I found that a single signature is enough to recover the group&rsquo;s secret key. The repository includes the proof and a working recovery.</p>
+  <p class="actions"><a class="btn main" href="https://github.com/saifgebril/pari-crypto-suite">Repository</a></p>
+</dialog>
+
+<dialog id="forensics" aria-labelledby="fo-t">
+  <h2 id="fo-t">Disk Forensics, SCHARDT case</h2>
+  <p class="meta">Solo, 2026. Course lab, The Sleuth Kit.</p>
+  <p>An investigation of the NIST CFReDS &ldquo;Mr. Evil&rdquo; disk image, a public training case.</p>
+  <h3>What I did</h3>
+  <ul>
+    <li>Verified the image with MD5 and SHA-256 under chain of custody.</li>
+    <li>Recovered deleted files and examined slack space.</li>
+    <li>Extracted registry artifacts and built an activity timeline.</li>
+  </ul>
+</dialog>
+
+<dialog id="escape-room" aria-labelledby="es-t">
+  <h2 id="es-t">Cyber Escape Room</h2>
+  <p class="meta">Team project. My role: team lead. Python, Flask.</p>
+  <img src="img/escape.webp" width="1280" height="800" loading="lazy" alt="A firewall rule puzzle from the game">
+  <p>A browser game that teaches security basics. Players break classic ciphers, reason through firewall rules and pull hidden messages out of text and images.</p>
+  <p>13 puzzles across three modes, with scoring, hints and time bonuses.</p>
+  <p class="actions"><a class="btn main" href="https://github.com/saifgebril/cyber-escape-room">Repository</a></p>
+</dialog>
+
+<dialog id="grades" aria-labelledby="gr-t">
+  <h2 id="gr-t">Student Grade Predictor</h2>
+  <p class="meta">Team of 5. Python, scikit-learn.</p>
+  <p>Predicts a student&rsquo;s final letter grade from mid-semester marks, attendance and course difficulty, using 323 survey records we collected ourselves.</p>
+  <h3>Result</h3>
+  <p>We compared four models. The best reached 40.6% accuracy across 13 grade classes, against a 14.1% baseline.</p>
+  <p class="actions"><a class="btn main" href="https://github.com/saifgebril/student-grade-predictor">Repository</a></p>
+</dialog>
+
+<script src="js/main.js"></script>
+<script src="js/data.js"></script>
+<script src="js/scenes.js"></script>
+</body>
+</html>
